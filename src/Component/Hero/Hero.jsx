@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight, Download, Send, Sparkles } from "lucide-react";
 import { usePageVisibility } from "../../hooks/usePageVisibility";
 import { useReducedMotionPreference, useStaticHeroMotion } from "../../hooks/useMediaPreferences";
+import { getPrefetchHandlers } from "../../routes/prefetchRoutes";
 import myPic from "../../assets/MyPic.jpeg";
 import styles from "./Hero.module.scss";
 
@@ -312,6 +313,7 @@ const Hero = () => {
             className={styles.primaryBtn}
             aria-label="Explore Systems"
             title="Explore Systems"
+            {...getPrefetchHandlers("/projects")}
           >
             <Sparkles size={18} />
             <span className={styles.btnLabel}>Explore Systems</span>
@@ -324,6 +326,7 @@ const Hero = () => {
             className={styles.secondaryBtn}
             aria-label="Contact Ayushmaan"
             title="Contact"
+            {...getPrefetchHandlers("/contact")}
           >
             <Send size={17} />
             <span className={styles.btnLabel}>Contact</span>

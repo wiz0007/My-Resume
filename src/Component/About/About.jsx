@@ -1,5 +1,6 @@
 import { createElement } from "react";
 import { Link } from "react-router-dom";
+import { getPrefetchHandlers } from "../../routes/prefetchRoutes";
 import { motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, BriefcaseBusiness, Code2, Database, Trophy } from "lucide-react";
 import styles from "./About.module.scss";
@@ -76,7 +77,7 @@ const About = () => (
                 <span key={item}>{item}</span>
               ))}
               {to && (
-                <Link to={to} className={styles.seeProjectsLink}>
+                <Link to={to} className={styles.seeProjectsLink} {...getPrefetchHandlers(to)}>
                   See projects <ArrowUpRight size={14} />
                 </Link>
               )}

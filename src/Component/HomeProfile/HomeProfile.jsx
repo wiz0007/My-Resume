@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Code2, DatabaseZap, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getPrefetchHandlers } from "../../routes/prefetchRoutes";
 import profilepic from "../../assets/MyPic.jpeg";
 import styles from "./HomeProfile.module.scss";
 
@@ -157,7 +158,7 @@ const HomeProfile = () => (
           delay: 0.2,
         }}
       >
-        <Link className={styles.link} to="/profile">
+        <Link className={styles.link} to="/profile" {...getPrefetchHandlers("/profile")}>
           Open full profile <ArrowUpRight size={17} />
         </Link>
       </motion.div>

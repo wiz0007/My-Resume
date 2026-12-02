@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { getPrefetchHandlers } from "../../routes/prefetchRoutes";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -117,6 +118,7 @@ const ProfileDossier = () => {
                             key={proj.name}
                             to={proj.to}
                             className={styles.circuitProjectLink}
+                            {...getPrefetchHandlers(proj.to)}
                           >
                             <span>{proj.name}</span>
                             <ArrowUpRight size={13} />
@@ -182,6 +184,7 @@ const ProfileDossier = () => {
                             key={proj.name}
                             to={proj.to}
                             className={styles.mobileProjBtn}
+                            {...getPrefetchHandlers(proj.to)}
                           >
                             <span>{proj.name}</span>
                             <ArrowUpRight size={12} />
@@ -206,7 +209,7 @@ const ProfileDossier = () => {
 
           {/* Clean, Minimal Termination Link (No Bulky Card/Box) */}
           <div className={styles.circuitEnd}>
-            <Link to="/projects" className={styles.exploreAllBtn}>
+            <Link to="/projects" className={styles.exploreAllBtn} {...getPrefetchHandlers("/projects")}>
               <span>Explore All Projects</span>
               <ChevronRight size={16} />
             </Link>

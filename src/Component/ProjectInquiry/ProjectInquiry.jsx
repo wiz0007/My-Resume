@@ -1,5 +1,6 @@
 import { createElement } from "react";
 import { Link } from "react-router-dom";
+import { getPrefetchHandlers } from "../../routes/prefetchRoutes";
 import {
   ArrowUpRight,
   Braces,
@@ -68,7 +69,7 @@ const ProjectInquiry = () => (
         </div>
 
         <div className={styles.bannerActions}>
-          <Link to="/contact" className={styles.primaryAction}>
+          <Link to="/contact" className={styles.primaryAction} {...getPrefetchHandlers("/contact")}>
             <span>Discuss a project</span>
             <ArrowUpRight size={16} />
           </Link>

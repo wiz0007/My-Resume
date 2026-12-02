@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Code2, Github, Linkedin, Mail } from "lucide-react";
+import { getPrefetchHandlers } from "../../routes/prefetchRoutes";
 import styles from "./SiteFooter.module.scss";
 
 const footerLinks = [
@@ -38,7 +39,7 @@ const SiteFooter = () => {
 
         <nav className={styles.nav} aria-label="Footer navigation">
           {footerLinks.map((link) => (
-            <Link key={link.label} to={link.to}>
+            <Link key={link.label} to={link.to} {...getPrefetchHandlers(link.to)}>
               {link.label}
             </Link>
           ))}
