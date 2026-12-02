@@ -114,6 +114,7 @@ const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-16%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.15]);
   const portraitParallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const spotlightScrollOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
 
   // Calculate subtle 3D typography tilt based on cursor position
   const tiltX =
@@ -162,14 +163,19 @@ const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
       </motion.div>
 
       {/* Reactive cursor spotlight */}
-      <div
-        className={styles.cursorSpotlight}
-        style={{
-          opacity: mousePos.x >= 0 ? 1 : 0,
-          background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.12), transparent 70%)`,
-        }}
+      <motion.div
+        className={styles.spotlightScrollWrap}
+        style={staticMotion ? undefined : { opacity: spotlightScrollOpacity }}
         aria-hidden="true"
-      />
+      >
+        <div
+          className={styles.cursorSpotlight}
+          style={{
+            opacity: mousePos.x >= 0 ? 1 : 0,
+            background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.12), transparent 70%)`,
+          }}
+        />
+      </motion.div>
 
       <motion.div
         className={styles.content}

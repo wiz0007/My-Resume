@@ -63,11 +63,19 @@
 }
 
 
-.cursorSpotlight {
+.spotlightScrollWrap {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 2;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+}
+
+.cursorSpotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   transition: opacity 0.35s ease;
 }
 
