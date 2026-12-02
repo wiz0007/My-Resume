@@ -79,28 +79,47 @@ const DropWords = ({ text, className, delay = 0, as = "span" }) => {
   );
 };
 
-const HomeProfile = () => (
-  <section className={styles.profile} id="explore" aria-labelledby="home-profile-title">
-    <motion.div
-      className={styles.imageFrame}
-      initial={{ opacity: 0, x: -36, rotateY: 5 }}
-      whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-    >
+const HomeProfile = ({
+  frameRef = null,
+  imgRef = null,
+  travelerControlled = false,
+}) => {
+  const frameContent = (
+    <>
       <img
+        ref={imgRef}
         src={profilepic}
         alt="Ayushmaan Mishra"
         width="430"
         height="524"
-        loading="lazy"
+        loading={travelerControlled ? "eager" : "lazy"}
         decoding="async"
       />
       <div className={styles.imageBadge}>
         <span>Available for fresher roles</span>
         <strong>Full-stack developer</strong>
       </div>
-    </motion.div>
+    </>
+  );
+
+  return (
+    <section className={styles.profile} id="explore" aria-labelledby="home-profile-title">
+      {travelerControlled ? (
+        <div ref={frameRef} className={`${styles.imageFrame} ${styles.travelerFrame}`}>
+          {frameContent}
+        </div>
+      ) : (
+        <motion.div
+          ref={frameRef}
+          className={styles.imageFrame}
+          initial={{ opacity: 0, x: -36, rotateY: 5 }}
+          whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {frameContent}
+        </motion.div>
+      )}
 
     <div className={styles.copy}>
       <span className={styles.eyebrow}>Product & Architecture</span>
@@ -164,6 +183,7 @@ const HomeProfile = () => (
       </motion.div>
     </div>
   </section>
-);
+  );
+};
 
 export default HomeProfile;

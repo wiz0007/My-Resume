@@ -127,6 +127,30 @@ describe("Component Runtime Smoke & Reference Integrity Suite", () => {
     it("renders HomePage without errors", () => {
       const { container } = renderWithRouter(<HomePage />);
       expect(container).toBeDefined();
+      expect(container.querySelector("#home")).toBeTruthy();
+      expect(container.querySelector("#explore")).toBeTruthy();
+    });
+
+    it("renders HomePage cleanly with reduced motion enabled", () => {
+      const originalMatchMedia = window.matchMedia;
+      window.matchMedia = (query) => ({
+        matches: query.includes("prefers-reduced-motion"),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      });
+
+      try {
+        const { container } = renderWithRouter(<HomePage />);
+        expect(container.querySelector("#home")).toBeTruthy();
+        expect(container.querySelector("#explore")).toBeTruthy();
+      } finally {
+        window.matchMedia = originalMatchMedia;
+      }
     });
 
     it("renders ProjectsPage without errors", () => {

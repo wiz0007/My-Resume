@@ -72,7 +72,7 @@ const summaryText =
 
 const splitWords = (text) => text.split(" ");
 
-const Hero = () => {
+const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
   const heroRef = useRef(null);
   const isPageVisible = usePageVisibility();
   const reducedMotion = useReducedMotionPreference();
@@ -146,8 +146,9 @@ const Hero = () => {
       onMouseLeave={handleMouseLeave}
     >
       <motion.div
+        ref={portraitSlotRef}
         className={styles.portraitWrapper}
-        style={staticMotion ? undefined : { y: portraitParallaxY }}
+        style={staticMotion || travelerControlled ? undefined : { y: portraitParallaxY }}
         aria-hidden="true"
       >
         <img
