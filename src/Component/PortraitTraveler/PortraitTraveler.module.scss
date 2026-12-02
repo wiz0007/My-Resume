@@ -1,0 +1,70 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.traveler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  will-change: transform, clip-path;
+  overflow: hidden;
+  background: #050505;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: saturate(1.02) contrast(1.05) brightness(0.97);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+  background:
+    linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.88) 12%, rgba(5, 5, 5, 0.3) 30%, transparent 52%),
+    linear-gradient(180deg, transparent 70%, rgba(5, 5, 5, 0.8) 88%, #050505 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.45) 0%, transparent 16%);
+}
+
+.cardRim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+  box-shadow:
+    inset 0 0 0 1px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 767px) {
+  .image {
+    object-position: 30% 14%;
+    filter: saturate(1.02) contrast(1.05) brightness(0.94);
+  }
+
+  .heroOverlay {
+    background:
+      linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.88) 40%, rgba(5, 5, 5, 0.3) 72%, transparent 98%),
+      linear-gradient(180deg, rgba(5, 5, 5, 0.1) 0%, transparent 22%, rgba(5, 5, 5, 0.75) 65%, #050505 88%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    display: none;
+  }
+}

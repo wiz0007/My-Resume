@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { prefetchRoute } from "../../routes/prefetchRoutes";
+import { getPrefetchHandlers } from "../../routes/prefetchRoutes";
 import styles from "./Navbar.module.scss";
 
 const leftLinks = [
@@ -95,7 +95,6 @@ const Navbar = () => {
   }, [isOpen, closeMenu]);
 
   const linkClass = ({ isActive }) => (isActive ? styles.active : undefined);
-  const warmRoute = (path) => () => prefetchRoute(path);
 
   return (
     <motion.header
@@ -111,15 +110,14 @@ const Navbar = () => {
             to={link.to}
             className={linkClass}
             end={link.to === "/"}
-            onMouseEnter={warmRoute(link.to)}
-            onFocus={warmRoute(link.to)}
+            {...getPrefetchHandlers(link.to)}
           >
             {link.label}
           </NavLink>
         ))}
       </nav>
 
-      <Link to="/" className={styles.logo} aria-label="Ayushmaan Mishra home" onMouseEnter={warmRoute("/")}>
+      <Link to="/" className={styles.logo} aria-label="Ayushmaan Mishra home" {...getPrefetchHandlers("/")}>
         Ayushmaan Mishra
       </Link>
 
@@ -129,8 +127,7 @@ const Navbar = () => {
             key={link.label}
             to={link.to}
             className={linkClass}
-            onMouseEnter={warmRoute(link.to)}
-            onFocus={warmRoute(link.to)}
+            {...getPrefetchHandlers(link.to)}
           >
             {link.label}
           </NavLink>
@@ -186,7 +183,7 @@ const Navbar = () => {
                   to={link.to}
                   className={linkClass}
                   onClick={closeMenu}
-                  onFocus={warmRoute(link.to)}
+                  {...getPrefetchHandlers(link.to)}
                   end={link.to === "/"}
                 >
                   {link.label}

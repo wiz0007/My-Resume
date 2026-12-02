@@ -13,11 +13,11 @@
     radial-gradient(circle at 88% 78%, rgba(129, 140, 248, 0.03), transparent 30%),
     #050505;
   overflow: hidden;
-  perspective: 1200px;
 }
 
 .imageFrame {
   position: relative;
+  z-index: 1;
   width: min(340px, 100%);
   padding: 0.65rem;
   border: 1px solid rgba(148, 163, 184, 0.14);
@@ -69,7 +69,26 @@
   }
 }
 
+.travelerFrame {
+  will-change: opacity;
+
+  .imageBadge {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &.landed .imageBadge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .copy {
+  position: relative;
+  z-index: 3;
   max-width: 680px;
 }
 

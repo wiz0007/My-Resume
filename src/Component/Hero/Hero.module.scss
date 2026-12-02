@@ -8,7 +8,6 @@
   overflow: hidden;
   color: $text-primary;
   background: $bg-primary;
-  isolation: isolate;
 }
 
 
@@ -21,7 +20,7 @@
   max-width: 1060px;
   height: 100%;
   overflow: hidden;
-  z-index: -3;
+  z-index: 1;
   pointer-events: none;
   background: #050505;
 }
@@ -64,15 +63,31 @@
 }
 
 
+.spotlightScrollWrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+}
+
 .cursorSpotlight {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(
+    650px circle at var(--spot-x, -1000px) var(--spot-y, -1000px),
+    rgba(56, 189, 248, 0.12),
+    transparent 70%
+  );
   transition: opacity 0.35s ease;
 }
 
 .content {
+  position: relative;
+  z-index: 3;
   width: min(1120px, calc(100% - 2.5rem));
   margin-inline: auto;
   padding-top: 4.8rem;
@@ -159,6 +174,7 @@
   letter-spacing: -0.015em;
   text-wrap: balance;
   text-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -393,7 +409,7 @@
   color: rgba(255, 255, 255, 0.78);
   transform: translateX(-50%);
   animation: floatCue 1.9s ease-in-out infinite;
-  z-index: 2;
+  z-index: 3;
 }
 
 @keyframes floatCue {
@@ -625,6 +641,10 @@
   .portraitImage {
     animation: none !important;
     transform: none !important;
+  }
+
+  .title {
+    transform: none;
   }
 }
 @media (max-width: 767px) {

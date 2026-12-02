@@ -5,6 +5,7 @@ import { useMediaQuery, useReducedMotionPreference } from "./hooks/useMediaPrefe
 import "./App.css";
 import AllRoutes from "./routes/AllRoutes";
 import ScrollToTop from "./routes/ScrollToTop";
+import { scheduleIdlePrefetch } from "./routes/prefetchRoutes";
 import Loader from "./Component/Loader/Loader";
 
 function App() {
@@ -26,6 +27,11 @@ function App() {
     }, 1800);
 
     return () => clearTimeout(timer);
+  }, [loading]);
+
+  useEffect(() => {
+    if (loading) return undefined;
+    return scheduleIdlePrefetch();
   }, [loading]);
 
   useEffect(() => {
@@ -52,6 +58,7 @@ function App() {
     });
 
     window.lenis = lenis;
+    window.dispatchEvent(new CustomEvent("lenis:ready", { detail: lenis }));
 
     let frame = null;
 
