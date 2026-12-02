@@ -11,6 +11,7 @@ import ProfilePage from "../pages/ProfilePage";
 import ContactPage from "../pages/ContactPage";
 
 // Global Layout components
+import Loader from "../Component/Loader/Loader";
 import Navbar from "../Component/Navbar/Navbar";
 import SiteFooter from "../Component/SiteFooter/SiteFooter";
 
@@ -37,6 +38,14 @@ const renderWithRouter = (ui) => {
 
 describe("Component Runtime Smoke & Reference Integrity Suite", () => {
   describe("Layout & Navigation", () => {
+    it("renders Loader with DEVELOPER wordmark, pixel-block canvas, and 0-100 counter", () => {
+      const { container } = render(<Loader duration={0.05} />);
+      expect(container.querySelector('[role="status"]')).toBeTruthy();
+      expect(container.textContent).toContain("DEVELOPER");
+      expect(container.querySelector("canvas")).toBeTruthy();
+      expect(container.textContent).toContain("%");
+    });
+
     it("renders Navbar without errors", () => {
       const { container } = renderWithRouter(<Navbar />);
       expect(container).toBeDefined();
