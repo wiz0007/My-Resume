@@ -273,10 +273,18 @@ const HomeGateway = () => {
       });
 
       let detachScroll = null;
-      if (typeof window !== "undefined" && window.lenis) {
-        window.lenis.on("scroll", ScrollTrigger.update);
-        detachScroll = () => window.lenis.off("scroll", ScrollTrigger.update);
+      const bindLenis = (lenisInstance) => {
+        if (!lenisInstance || detachScroll) return;
+        lenisInstance.on("scroll", ScrollTrigger.update);
+        detachScroll = () => lenisInstance.off("scroll", ScrollTrigger.update);
+      };
+
+      if (typeof window !== "undefined") {
+        bindLenis(window.lenis);
       }
+
+      const handleLenisReady = (event) => bindLenis(event.detail || window.lenis);
+      window.addEventListener("lenis:ready", handleLenisReady, { once: true });
 
       const refresh = () => ScrollTrigger.refresh();
       const refreshFrame = window.requestAnimationFrame(refresh);
@@ -285,6 +293,7 @@ const HomeGateway = () => {
       return () => {
         window.cancelAnimationFrame(refreshFrame);
         window.removeEventListener("load", refresh);
+        window.removeEventListener("lenis:ready", handleLenisReady);
         if (detachScroll) detachScroll();
         media.revert();
       };

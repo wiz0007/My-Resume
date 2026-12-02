@@ -58,6 +58,7 @@ function App() {
     });
 
     window.lenis = lenis;
+    window.dispatchEvent(new CustomEvent("lenis:ready", { detail: lenis }));
 
     let frame = null;
 

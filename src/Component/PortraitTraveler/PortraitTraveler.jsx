@@ -140,16 +140,24 @@ const PortraitTraveler = ({
       };
     };
 
+    let lastLanded = null;
+    let lastFrameOpacity = -1;
+
     const syncHandoff = (progress) => {
       const landed = progress >= 0.995;
-      gsap.set(stage, { autoAlpha: landed ? 0 : 1 });
-      gsap.set(profileImg, { opacity: landed ? 1 : 0 });
+      if (landed !== lastLanded) {
+        lastLanded = landed;
+        gsap.set(stage, { autoAlpha: landed ? 0 : 1 });
+        gsap.set(profileImg, { opacity: landed ? 1 : 0 });
+        if (landedClassName) {
+          profileFrame.classList.toggle(landedClassName, landed);
+        }
+      }
 
       const frameReveal = landed ? 1 : Math.max(0, Math.min(1, (progress - 0.84) / 0.15));
-      gsap.set(profileFrame, { opacity: frameReveal });
-
-      if (landedClassName) {
-        profileFrame.classList.toggle(landedClassName, landed);
+      if (Math.abs(frameReveal - lastFrameOpacity) > 0.005 || frameReveal === 0 || frameReveal === 1) {
+        lastFrameOpacity = frameReveal;
+        profileFrame.style.opacity = String(frameReveal);
       }
     };
 
@@ -158,6 +166,8 @@ const PortraitTraveler = ({
 
       media.add("(prefers-reduced-motion: no-preference)", () => {
         let metrics = computeMetrics();
+        let lastWidth = metrics.heroWidth;
+        let lastHeight = metrics.heroHeight;
         heroSlot.style.opacity = "0";
         gsap.set(traveler, {
           width: metrics.heroWidth,
@@ -166,10 +176,14 @@ const PortraitTraveler = ({
 
         const handleRefreshInit = () => {
           metrics = computeMetrics();
-          gsap.set(traveler, {
-            width: metrics.heroWidth,
-            height: metrics.heroHeight,
-          });
+          if (metrics.heroWidth !== lastWidth || metrics.heroHeight !== lastHeight) {
+            lastWidth = metrics.heroWidth;
+            lastHeight = metrics.heroHeight;
+            gsap.set(traveler, {
+              width: metrics.heroWidth,
+              height: metrics.heroHeight,
+            });
+          }
         };
 
         ScrollTrigger.addEventListener("refreshInit", handleRefreshInit);
@@ -259,10 +273,18 @@ const PortraitTraveler = ({
         syncHandoff(timeline.scrollTrigger ? timeline.scrollTrigger.progress : 0);
 
         let detachLenis = null;
-        if (typeof window !== "undefined" && window.lenis) {
-          window.lenis.on("scroll", ScrollTrigger.update);
-          detachLenis = () => window.lenis?.off("scroll", ScrollTrigger.update);
+        const bindLenis = (lenisInstance) => {
+          if (!lenisInstance || detachLenis) return;
+          lenisInstance.on("scroll", ScrollTrigger.update);
+          detachLenis = () => lenisInstance.off("scroll", ScrollTrigger.update);
+        };
+
+        if (typeof window !== "undefined") {
+          bindLenis(window.lenis);
         }
+
+        const handleLenisReady = (event) => bindLenis(event.detail || window.lenis);
+        window.addEventListener("lenis:ready", handleLenisReady, { once: true });
 
         let resizeFrame = 0;
         const scheduleRefresh = () => {
@@ -290,6 +312,7 @@ const PortraitTraveler = ({
           window.cancelAnimationFrame(initialFrame);
           if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
           if (resizeObserver) resizeObserver.disconnect();
+          window.removeEventListener("lenis:ready", handleLenisReady);
           if (detachLenis) detachLenis();
           ScrollTrigger.removeEventListener("refreshInit", handleRefreshInit);
           timeline.kill();

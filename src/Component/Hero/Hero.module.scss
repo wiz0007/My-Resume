@@ -76,6 +76,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(
+    650px circle at var(--spot-x, -1000px) var(--spot-y, -1000px),
+    rgba(56, 189, 248, 0.12),
+    transparent 70%
+  );
   transition: opacity 0.35s ease;
 }
 
@@ -168,6 +174,7 @@
   letter-spacing: -0.015em;
   text-wrap: balance;
   text-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -634,6 +641,10 @@
   .portraitImage {
     animation: none !important;
     transform: none !important;
+  }
+
+  .title {
+    transform: none;
   }
 }
 @media (max-width: 767px) {

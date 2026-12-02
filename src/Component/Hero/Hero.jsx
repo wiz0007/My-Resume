@@ -74,12 +74,13 @@ const splitWords = (text) => text.split(" ");
 
 const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
   const heroRef = useRef(null);
+  const heroRectRef = useRef(null);
+  const pointerFrameRef = useRef(0);
   const isPageVisible = usePageVisibility();
   const reducedMotion = useReducedMotionPreference();
   const staticMotion = useStaticHeroMotion();
 
   const [activeSpecIndex, setActiveSpecIndex] = useState(0);
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
 
   // Rotating specialization ticker
   useEffect(() => {
@@ -90,19 +91,71 @@ const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
     return () => clearInterval(interval);
   }, [reducedMotion, isPageVisible]);
 
-  // Interactive mouse spotlight and 3D typography tilt
+  // Cache hero bounds on resize/scroll rather than reading layout on every pointer event
+  useEffect(() => {
+    if (staticMotion) return undefined;
+
+    const invalidateRect = () => {
+      heroRectRef.current = null;
+    };
+
+    window.addEventListener("resize", invalidateRect, { passive: true });
+    window.addEventListener("scroll", invalidateRect, { passive: true });
+
+    return () => {
+      window.removeEventListener("resize", invalidateRect);
+      window.removeEventListener("scroll", invalidateRect);
+      if (pointerFrameRef.current) {
+        window.cancelAnimationFrame(pointerFrameRef.current);
+        pointerFrameRef.current = 0;
+      }
+    };
+  }, [staticMotion]);
+
+  // Interactive mouse spotlight and 3D typography tilt via CSS vars (zero React re-renders)
+  const handleMouseEnter = () => {
+    if (staticMotion || !heroRef.current) return;
+    heroRectRef.current = heroRef.current.getBoundingClientRect();
+  };
+
   const handleMouseMove = (e) => {
-    if (staticMotion) return;
-    const rect = heroRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+    if (staticMotion || !heroRef.current) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (pointerFrameRef.current) return;
+    pointerFrameRef.current = window.requestAnimationFrame(() => {
+      pointerFrameRef.current = 0;
+      const heroEl = heroRef.current;
+      if (!heroEl) return;
+      const rect = heroRectRef.current || heroEl.getBoundingClientRect();
+      heroRectRef.current = rect;
+      if (!rect.width || !rect.height) return;
+
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const tiltX = (y / rect.height - 0.5) * -8;
+      const tiltY = (x / rect.width - 0.5) * 10;
+
+      heroEl.style.setProperty("--spot-x", `${x.toFixed(1)}px`);
+      heroEl.style.setProperty("--spot-y", `${y.toFixed(1)}px`);
+      heroEl.style.setProperty("--spot-opacity", "1");
+      heroEl.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+      heroEl.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
     });
   };
 
   const handleMouseLeave = () => {
-    setMousePos({ x: -1000, y: -1000 });
+    if (pointerFrameRef.current) {
+      window.cancelAnimationFrame(pointerFrameRef.current);
+      pointerFrameRef.current = 0;
+    }
+    heroRectRef.current = null;
+    const heroEl = heroRef.current;
+    if (!heroEl) return;
+    heroEl.style.setProperty("--spot-opacity", "0");
+    heroEl.style.setProperty("--tilt-x", "0deg");
+    heroEl.style.setProperty("--tilt-y", "0deg");
   };
 
   // Smooth optical scroll parallax (natural, non-pinning)
@@ -115,16 +168,6 @@ const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.15]);
   const portraitParallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const spotlightScrollOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
-
-  // Calculate subtle 3D typography tilt based on cursor position
-  const tiltX =
-    mousePos.x >= 0 && heroRef.current
-      ? (mousePos.y / heroRef.current.offsetHeight - 0.5) * -8
-      : 0;
-  const tiltY =
-    mousePos.x >= 0 && heroRef.current
-      ? (mousePos.x / heroRef.current.offsetWidth - 0.5) * 10
-      : 0;
 
   const handleScrollCueClick = (e) => {
     e.preventDefault();
@@ -143,6 +186,7 @@ const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
       className={styles.hero}
       id="home"
       ref={heroRef}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
@@ -168,13 +212,7 @@ const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
         style={staticMotion ? undefined : { opacity: spotlightScrollOpacity }}
         aria-hidden="true"
       >
-        <div
-          className={styles.cursorSpotlight}
-          style={{
-            opacity: mousePos.x >= 0 ? 1 : 0,
-            background: `radial-gradient(650px circle at ${mousePos.x}px ${mousePos.y}px, rgba(56, 189, 248, 0.12), transparent 70%)`,
-          }}
-        />
+        <div className={styles.cursorSpotlight} />
       </motion.div>
 
       <motion.div
@@ -201,13 +239,6 @@ const Hero = ({ portraitSlotRef = null, travelerControlled = false }) => {
         <h1
           className={styles.title}
           aria-label="Ayushmaan Mishra"
-          style={
-            staticMotion
-              ? undefined
-              : {
-                  transform: `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
-                }
-          }
         >
           <span className={styles.titleWord} aria-hidden="true">
             {titleFirst.split("").map((char, index) => (
