@@ -24,7 +24,7 @@ function App() {
     const timer = setTimeout(() => {
       window.sessionStorage.setItem("portfolio-initialized", "true");
       setLoading(false);
-    }, 1800);
+    }, 2100);
 
     return () => clearTimeout(timer);
   }, [loading]);

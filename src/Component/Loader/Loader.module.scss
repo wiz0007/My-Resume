@@ -2,176 +2,231 @@
   position: fixed;
   inset: 0;
   z-index: 5000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
+  width: 100%;
+  height: 100dvh;
+  padding: clamp(0.75rem, 2.5vw, 1.85rem) clamp(0.75rem, 2vw, 2rem) 0;
   color: #f8fafc;
-  background:
-    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.08), transparent 30%),
-    radial-gradient(circle at 50% 88%, rgba(255, 255, 255, 0.04), transparent 34%),
-    #050505;
+  background: #050505;
   overflow: hidden;
-}
-
-.compact {
-  background:
-    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.07), transparent 28%),
-    rgba(5, 5, 5, 0.94);
-
-  .orb {
-    width: min(320px, 78vw);
-    height: min(320px, 78vw);
-  }
-
-  .panel {
-    width: min(500px, 100%);
-    padding: clamp(1.45rem, 5vw, 2.4rem);
-  }
-
-  .mark {
-    margin-bottom: 1rem;
-
-    strong {
-      width: 58px;
-      height: 58px;
-      border-radius: 14px;
-      font-size: 1.35rem;
-    }
-
-    span {
-      font-size: 1.6rem;
-    }
-  }
-
-  .panel h1 {
-    font-size: clamp(1.45rem, 5vw, 2.35rem);
-  }
+  contain: layout style paint;
 }
 
 .grid {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: radial-gradient(circle at center, #000, transparent 78%);
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(circle at 50% 56%, #000, transparent 76%);
+  mask-image: radial-gradient(circle at 50% 56%, #000, transparent 76%);
 }
 
-.orb {
-  position: absolute;
-  width: min(440px, 80vw);
-  height: min(440px, 80vw);
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-  }
-
-  &::before {
-    width: 14px;
-    height: 14px;
-    top: 46px;
-    left: 82px;
-    background: rgba(255, 255, 255, 0.88);
-    box-shadow: 0 0 30px rgba(255, 255, 255, 0.26);
-  }
-
-  &::after {
-    inset: 74px;
-    border: 1px dashed rgba(255, 255, 255, 0.14);
-  }
-}
-
-.panel {
+/* High, wide, bold architectural DEVELOPER header */
+.topZone {
   position: relative;
-  z-index: 1;
-  width: min(620px, 100%);
+  z-index: 2;
+  align-self: start;
+  width: 100%;
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 18px;
-  padding: clamp(2rem, 6vw, 3.4rem);
-  background: rgba(18, 18, 18, 0.74);
-  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(18px);
+  padding-top: clamp(0.5rem, 2.5vh, 1.75rem);
 }
 
-.mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.72rem;
-  margin-bottom: 1.4rem;
+.wordmarkWrap {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.45) 100%);
+  mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.wordmark {
+  display: block;
+  width: 100%;
+  font-size: clamp(1.75rem, 13.6vw, 14.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(203, 213, 225, 0.28) 62%,
+    rgba(148, 163, 184, 0.1) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.15);
+  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.65));
+}
+
+/* Bottom stage: pixel-block bust figure + 0-100 readout */
+.bottomStage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: clamp(0.5rem, 2.5vw, 1.75rem);
+  margin-inline: auto;
+  min-height: 0;
+}
+
+.statusLabel,
+.counterBlock {
+  padding-bottom: clamp(1.35rem, 3.2vh, 2.2rem);
+}
+
+.statusLabel {
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
 
   strong {
-    display: inline-flex;
-    width: 78px;
-    height: 78px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 18px;
-    font-size: 1.8rem;
-    color: #050505;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.34);
-  }
-
-  span {
-    color: rgba(255, 255, 255, 0.84);
-    font-size: 2.15rem;
-    font-weight: 900;
+    color: rgba(248, 250, 252, 0.82);
+    font-size: 0.9rem;
+    font-weight: 650;
   }
 }
 
-.panel h1 {
-  margin: 0 0 0.7rem;
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  line-height: 1;
-  letter-spacing: 0;
+.eyebrow {
+  color: rgba(226, 232, 240, 0.52);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.panel p {
-  max-width: 460px;
-  margin: 0 auto 1.5rem;
-  color: #cbd5e1;
-  font-size: 1rem;
-  line-height: 1.65;
+.portraitStage {
+  position: relative;
+  justify-self: center;
+  align-self: end;
+  width: clamp(240px, 32vw, 370px);
+  max-height: 56dvh;
+  aspect-ratio: 1;
+  pointer-events: none;
 }
 
-.stack {
+.pixelCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+}
+
+.counterBlock {
+  justify-self: end;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.55rem;
-  margin-bottom: 1.7rem;
-
-  span {
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    border-radius: 999px;
-    padding: 0.38rem 0.72rem;
-    color: #e2e8f0;
-    background: rgba(56, 189, 248, 0.06);
-    font-size: 0.84rem;
-    font-weight: 700;
-  }
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
 }
 
-.progress {
-  height: 5px;
-  border-radius: 999px;
+.counterValue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  line-height: 0.95;
+}
+
+.digits {
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.percent {
+  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.78);
+}
+
+/* Bottom hairline progress bar */
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 2px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
+}
 
-  div {
+.progressBar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.95));
+  transform-origin: left;
+}
+
+@media (max-width: 760px) {
+  .loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding:
+      calc(1rem + env(safe-area-inset-top, 0px))
+      0.85rem
+      calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .topZone {
+    order: 0;
     width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #38bdf8, #818cf8);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
-    transform-origin: left;
+    padding-top: 0;
+  }
+
+  .wordmark {
+    font-size: clamp(1.7rem, 13.2vw, 5.2rem);
+  }
+
+  .bottomStage {
+    display: contents;
+  }
+
+  .statusLabel {
+    display: none;
+  }
+
+  .counterBlock {
+    order: 1;
+    justify-self: center;
+    align-items: center;
+    padding-bottom: 0;
+    margin: 0;
+  }
+
+  .digits {
+    font-size: clamp(2.15rem, 11.5vw, 3.25rem);
+  }
+
+  .portraitStage {
+    order: 2;
+    flex: 0 0 auto;
+    align-self: center;
+    width: min(72vw, 290px);
+    max-height: 40dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    display: none;
   }
 }
