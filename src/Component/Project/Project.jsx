@@ -17,6 +17,7 @@ import {
   School,
   ShoppingBag,
   Sparkles,
+  TrendingUp,
   Workflow,
 } from "lucide-react";
 import styles from "./Project.module.scss";
@@ -45,6 +46,29 @@ const projects = [
     live: "https://skillsphere.online",
   },
   {
+    id: "portfolio-manager",
+    title: "Portfolio Manager",
+    label: "Flagship FinTech Platform",
+    category: "Full-Stack + FinTech",
+    filterGroup: "fullstack",
+    icon: TrendingUp,
+    desc: "A multi-asset portfolio management and financial intelligence platform for tracking stocks, mutual funds, crypto, gold, fixed deposits, bonds, and real estate with live market sync, multi-currency valuation, watchlists, analytics, and a role-gated admin panel.",
+    outcome: "Built as a Django + DRF modular monolith backed by dual PostgreSQL databases and a React/TypeScript SPA, verified with 518 backend and 244 frontend tests, query-budgeted analytics, and a 93.6% smaller entry JS bundle.",
+    role: "Full-stack architecture & optimization",
+    focus: "Multi-asset valuation + market data",
+    status: "Live (Staging)",
+    statusType: "live",
+    bentoSpan: "span5",
+    capabilities: [
+      "14+ asset valuation strategies with canonical PriceResolver, watchlists, and CoinGecko / MFAPI sync",
+      "Dual Neon PostgreSQL routing, HTTP-only session + CSRF auth, and dual-source admin console",
+      "Performance-hardened with O(H×D) analytics, Redis-ready caching, lazy routes, and 760+ tests",
+    ],
+    stack: ["Django", "DRF", "React", "TypeScript", "PostgreSQL", "TanStack Query", "Docker", "Pytest", "Vitest"],
+    live: "https://portfolio-manager-staging.vercel.app/",
+    code: "https://github.com/wiz0007/Portfolio_Manager",
+  },
+  {
     id: "schoolsys",
     title: "SchoolSys",
     label: "Under Development",
@@ -57,7 +81,7 @@ const projects = [
     focus: "Secure school operations",
     status: "In development",
     statusType: "dev",
-    bentoSpan: "span5",
+    bentoSpan: "span6",
     capabilities: [
       "Student, staff, class, and attendance management",
       "HTTP-only authentication with refresh-token rotation",
@@ -123,7 +147,7 @@ const projects = [
     focus: "Real-time communication",
     status: "Completed",
     statusType: "completed",
-    bentoSpan: "span4",
+    bentoSpan: "span6",
     capabilities: [
       "Authenticated user access",
       "Real-time message workflows",
@@ -145,7 +169,7 @@ const projects = [
     focus: "Selection + scoring logic",
     status: "Completed",
     statusType: "completed",
-    bentoSpan: "span4",
+    bentoSpan: "span6",
     capabilities: [
       "Interactive team selection workflow",
       "Rule-driven score calculation",
@@ -167,7 +191,7 @@ const projects = [
     focus: "Operational CRUD workflows",
     status: "Completed",
     statusType: "completed",
-    bentoSpan: "span4",
+    bentoSpan: "span6",
     capabilities: [
       "Room and booking management",
       "Customer record workflows",
@@ -223,10 +247,22 @@ const projects = [
 ];
 
 const filterCategories = [
-  { id: "all", label: "All Systems", count: 9 },
-  { id: "fullstack", label: "Full-Stack & Web3", count: 4 },
-  { id: "systems", label: "Desktop & Algorithms", count: 3 },
-  { id: "frontend", label: "Frontend & UI", count: 2 },
+  { id: "all", label: "All Systems", count: projects.length },
+  {
+    id: "fullstack",
+    label: "Full-Stack & Web3",
+    count: projects.filter((project) => project.filterGroup === "fullstack").length,
+  },
+  {
+    id: "systems",
+    label: "Desktop & Algorithms",
+    count: projects.filter((project) => project.filterGroup === "systems").length,
+  },
+  {
+    id: "frontend",
+    label: "Frontend & UI",
+    count: projects.filter((project) => project.filterGroup === "frontend").length,
+  },
 ];
 
 const ProjectBentoCard = ({ project, index, isFiltered }) => {
@@ -309,7 +345,7 @@ const ProjectSystemVisual = ({ project, index }) => {
       <div className={styles.visualGrid} aria-hidden="true" />
       <div className={styles.visualGlow} aria-hidden="true" />
       <div className={styles.visualTopline}>
-        <span>System Topology // 0{index + 1}</span>
+        <span>System Topology // {String(index + 1).padStart(2, "0")}</span>
         <span>{project.category}</span>
       </div>
       <div className={styles.orbitStage} aria-hidden="true">

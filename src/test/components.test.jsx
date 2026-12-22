@@ -27,6 +27,7 @@ import ProjectInquiry from "../Component/ProjectInquiry/ProjectInquiry";
 import SkillsArchitecture from "../Component/SkillsArchitecture/SkillsArchitecture";
 import SkillsMobile from "../Component/Skills/SkillsMobile";
 import ProfileDossier from "../Component/ProfileDossier/ProfileDossier";
+import Experience from "../Component/Experience/Experience";
 import Education from "../Component/Education/Education";
 import Trainings from "../Component/Training/Trainings";
 import Contact from "../Component/Contact/Contact";
@@ -114,6 +115,18 @@ describe("Component Runtime Smoke & Reference Integrity Suite", () => {
     it("renders ProfileDossier execution pipeline without errors", () => {
       const { container } = renderWithRouter(<ProfileDossier />);
       expect(container).toBeDefined();
+    });
+
+    it("renders Experience section with verified certificate link and no LOR link", () => {
+      const { container } = renderWithRouter(<Experience />);
+      expect(container.querySelector("#experience")).toBeTruthy();
+      expect(container.textContent).toContain("Industry experience.");
+      expect(container.textContent).not.toContain("Field experience.");
+      expect(container.textContent).not.toContain("Letter of Recommendation");
+      expect(container.textContent).toContain("ModelSuite.AI");
+      expect(
+        container.querySelector('a[href="https://talents.modelsuite.ai/verify/MS-B59C53C1"]')
+      ).toBeTruthy();
     });
 
     it("renders Education timeline without errors", () => {

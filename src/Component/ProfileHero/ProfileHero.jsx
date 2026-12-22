@@ -23,7 +23,7 @@ export const ProfileHero = () => {
     <HeroShell
       videoSrc="/videos/hero-profile.mp4"
       posterSrc="/videos/posters/hero-profile.webp"
-      nextId="profile-story"
+      nextId="profile-dossier"
       variant="profile"
     >
       <div ref={containerRef} className={styles.container}>

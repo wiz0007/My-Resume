@@ -19,7 +19,7 @@ export const SEO_DATA = {
       "Explore production web applications, system architectures, and full-stack projects built with React, TypeScript, Node.js, PostgreSQL, and Web3 verification.",
     path: "/projects",
     keywords:
-      "Ayushmaan Mishra Projects, Full Stack Projects, SkillSphere, E-Commerce App, Chat App, React Projects, Web Development Portfolio, Kashipur Developer",
+      "Ayushmaan Mishra Projects, Portfolio Manager, Django, DRF, Full Stack Projects, SkillSphere, E-Commerce App, Chat App, React Projects, Web Development Portfolio, Kashipur Developer",
     ogTitle: "Projects & System Architecture | Ayushmaan Mishra",
     ogDescription:
       "Explore production web applications, system architectures, and full-stack projects built by Ayushmaan Mishra.",

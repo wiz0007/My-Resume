@@ -1,5 +1,6 @@
 import ProfileHero from "../Component/ProfileHero/ProfileHero";
 import ProfileDossier from "../Component/ProfileDossier/ProfileDossier";
+import Experience from "../Component/Experience/Experience";
 import Education from "../Component/Education/Education";
 import Trainings from "../Component/Training/Trainings";
 import { useSEO } from "../hooks/useSEO";
@@ -12,6 +13,7 @@ const ProfilePage = () => {
     <>
       <ProfileHero />
       <ProfileDossier />
+      <Experience />
       <Education />
       <Trainings />
     </>
